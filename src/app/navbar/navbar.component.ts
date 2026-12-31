@@ -1,14 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss']
 })
-export class NavbarComponent implements OnInit {
-
-  constructor() { }
-
+export class NavbarComponent {
   skipToContent(event: Event) {
     event.preventDefault();
     const main = document.getElementById('main');
@@ -17,8 +14,4 @@ export class NavbarComponent implements OnInit {
       main.scrollIntoView();
     }
   }
-
-  ngOnInit() {
-  }
-
 }
