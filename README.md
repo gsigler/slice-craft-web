@@ -1,34 +1,57 @@
 # SliceCraft
 
+Angular site for Stephanie Sigler's custom hand-painted 3D-printed house ornaments.
+The live site is [https://www.slicecraft.co](https://www.slicecraft.co). Orders go to the
+[Slice Craft Etsy shop](https://www.etsy.com/shop/slicecraft).
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 7.2.3.
 
 ## Development server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The homepage is `/`.
+Old `/home` and `/blog` URLs redirect there in the Angular router.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+This Angular 8 app builds on Node 16. Node 22 also works for production builds when
+the OpenSSL legacy provider is enabled. Unit tests should run on Node 16.
+
+```
+npm ci --ignore-scripts --legacy-peer-deps
+npm run build:prod
+```
+
+On Node 22, prefix the build with `NODE_OPTIONS=--openssl-legacy-provider`.
+
+`build:prod` writes the Angular app to `dist/slice-craft` and then adds the GitHub Pages
+files crawlers need: `404.html`, `CNAME`, `robots.txt`, `sitemap.xml`, `.nojekyll`, and
+static redirects for `/home`, `/blog`, and `/blog/finishing`.
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```
+npm test -- --watch=false
+```
 
-## Running end-to-end tests
+Use Node 16 for this command.
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+## Deploy
 
-## Further help
+GitHub Pages publishes the `gh-pages` branch to `www.slicecraft.co`.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+```
+npm run deploy
+```
 
-## Deploy 
-ng build --prod    
-ng deploy --cname=www.slicecraft.co
+That command rebuilds the site and pushes `dist/slice-craft` to `gh-pages`, keeping the
+custom domain `www.slicecraft.co`. After a deploy, confirm:
+
+- `https://www.slicecraft.co/` returns HTTP 200
+- `https://www.slicecraft.co/home` ends on the homepage
+- `https://www.slicecraft.co/robots.txt` and `/sitemap.xml` return 200
+
+Then, in Google Search Console, resubmit the sitemap and request indexing for
+`https://www.slicecraft.co/`.
 
 ## Fact Faceoff pages
 
@@ -47,15 +70,10 @@ Fredoka and Nunito fonts. Their font licenses are included in the directory.
 The main Angular website loads PostHog through `src/assets/analytics.js`.
 It uses the public project token and US Cloud ingestion host. Page views follow
 history changes. The main site is a single landing page for custom house
-ornaments, with orders handled on Etsy. Former blog URLs redirect to home. Etsy buttons emit `shop_clicked` with their placement in `location`.
+ornaments, with orders handled on Etsy. Former `/home` and blog URLs redirect to
+the homepage. Etsy buttons emit `shop_clicked` with their placement in `location`.
 Local previews do not load the SDK. Session replay is disabled. The standalone
 Fact Faceoff pages do not load this script.
-
-For a production build with Node 22, install the locked dependencies with
-`npm ci --ignore-scripts --legacy-peer-deps` and run
-`NODE_OPTIONS=--openssl-legacy-provider npm run build -- --prod`.
-The ignored install scripts avoid obsolete native Sass builds; Angular falls
-back to the Dart Sass implementation already included in the lockfile.
 
 ## Homepage assets
 

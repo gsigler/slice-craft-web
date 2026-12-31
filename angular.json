@@ -22,7 +22,15 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "src/tsconfig.app.json",
-            "assets": ["src/favicon.png", "src/assets", { "glob": "**/*", "input": "src/fact-faceoff", "output": "/fact-faceoff/" }],
+            "assets": [
+              "src/favicon.png",
+              "src/assets",
+              { "glob": "**/*", "input": "src/fact-faceoff", "output": "/fact-faceoff/" },
+              { "glob": "robots.txt", "input": "src/pages", "output": "/" },
+              { "glob": "sitemap.xml", "input": "src/pages", "output": "/" },
+              { "glob": "CNAME", "input": "src/pages", "output": "/" },
+              { "glob": "404.html", "input": "src/pages", "output": "/" }
+            ],
             "styles": ["src/styles.scss"],
             "scripts": []
           },
@@ -79,7 +87,7 @@
             "karmaConfig": "src/karma.conf.js",
             "styles": ["src/styles.scss"],
             "scripts": [],
-            "assets": ["src/favicon.ico", "src/assets"]
+            "assets": ["src/favicon.png", "src/assets"]
           }
         },
         "lint": {
