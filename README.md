@@ -38,13 +38,21 @@ Use Node 16 for this command.
 ## Deploy
 
 GitHub Pages publishes the `gh-pages` branch to `www.slicecraft.co`.
+Merges and pushes to `master` run `.github/workflows/deploy.yml`, which rebuilds the
+Angular app and publishes `dist/slice-craft` to `gh-pages`. The same workflow can be
+started manually with **workflow_dispatch**. The published files keep `CNAME`
+(`www.slicecraft.co`), `robots.txt`, `sitemap.xml`, and `404.html`.
+
+No GitHub Pages settings change is required: Pages already serves the `gh-pages`
+branch and the custom domain.
+
+A manual fallback is still available:
 
 ```
 npm run deploy
 ```
 
-That command rebuilds the site and pushes `dist/slice-craft` to `gh-pages`, keeping the
-custom domain `www.slicecraft.co`. After a deploy, confirm:
+After a deploy, confirm:
 
 - `https://www.slicecraft.co/` returns HTTP 200
 - `https://www.slicecraft.co/home` ends on the homepage

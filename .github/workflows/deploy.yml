@@ -1,0 +1,49 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+          cache: npm
+      - name: Install
+        run: npm ci --ignore-scripts --legacy-peer-deps
+      - name: Production build
+        run: npm run build:prod
+      - name: Check GitHub Pages files
+        run: |
+          test -f dist/slice-craft/index.html
+          test -f dist/slice-craft/404.html
+          test -f dist/slice-craft/CNAME
+          test -f dist/slice-craft/robots.txt
+          test -f dist/slice-craft/sitemap.xml
+          test -f dist/slice-craft/.nojekyll
+          grep -qx 'www.slicecraft.co' dist/slice-craft/CNAME
+          grep -q 'Page not found' dist/slice-craft/404.html
+          grep -q 'Sitemap: https://www.slicecraft.co/sitemap.xml' dist/slice-craft/robots.txt
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist/slice-craft
+          cname: www.slicecraft.co
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: Deploy ${{ github.sha }} to GitHub Pages
